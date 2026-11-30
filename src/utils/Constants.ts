@@ -11,11 +11,16 @@ const SHORT_GC_TIME = 1000 * 60 * 10; // 10 minutes to store data in the cache
 const OSD_URL = 'https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/';
 const MIDS_URL = 'https://mids.tdwg.org/information-elements/index.html#4-mids-levels';
 
+/* Search filter consts */
+/* The allowed search filter keys for security */
+const ALLOWED_FILTER_KEYS = ['q', 'country'] as const;
+
 export {
     LONG_STALE_TIME,
     LONG_GC_TIME,
     SHORT_STALE_TIME,
     SHORT_GC_TIME,
     OSD_URL,
-    MIDS_URL
+    MIDS_URL,
+    ALLOWED_FILTER_KEYS
 }

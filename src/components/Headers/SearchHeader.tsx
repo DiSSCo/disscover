@@ -2,12 +2,16 @@
 import { Share2Icon } from "@radix-ui/react-icons"
 import { Button } from "@radix-ui/themes";
 import { TextSearchFilter } from "components/SearchFilters/TextSearchFilter";
+import { MultiSearchDropdownFilter } from "components/SearchFilters/MultiSearchDropdownFilter";
 
 /* Import hooks */
 import { useClipboard } from "hooks/useClipboard";
 
 /* Import styling */
 import "./SearchHeader.scss";
+
+/* Import utils */
+import { SearchFilters } from "utils/SearchFilters";
 
 export const SearchHeader = () => {
     /* Hooks */
@@ -28,6 +32,18 @@ export const SearchHeader = () => {
                         <Share2Icon />
                     </Button>
                 </div>
+            </div>
+            <div className="search-header-bottom-btns">
+                {/* Search Filters */}
+                { SearchFilters.map((filter) => {
+                    return (
+                        <MultiSearchDropdownFilter
+                            key={filter.key}
+                            filter={{key: filter.key, title: filter.title}}
+                        ></MultiSearchDropdownFilter>
+                    )
+                })}
+                
             </div>
         </header>
     )

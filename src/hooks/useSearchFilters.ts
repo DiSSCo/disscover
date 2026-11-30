@@ -4,10 +4,10 @@ import { useSearchParams } from "react-router-dom";
 
 /* Import types */
 import { SearchFilters } from "app/Types";
+import { FilterKey } from "types/searchFilterTypes";
 
-/* The allowed search filter keys for security */
-const ALLOWED_FILTER_KEYS = ['q'] as const;
-export type FilterKey = (typeof ALLOWED_FILTER_KEYS)[number];
+/* Import utils */
+import { ALLOWED_FILTER_KEYS } from "utils/Constants";
 
 export const useSearchFilters = () => {
     /* Initiate the react-router-dom hook that contains the searchParams */
@@ -53,9 +53,46 @@ export const useSearchFilters = () => {
         setSearchParams(nextParams);
     };
 
+    /* Toggle a multi-value filter */
+    const toggleMultiFilter = (key: FilterKey, value: string) => {
+        const nextParams = new URLSearchParams(searchParams);
+        const existing = nextParams.getAll(key);
+
+        if (existing.includes(value)) {
+            nextParams.delete(key, value);
+        } else {
+            nextParams.append(key, value);
+        }
+
+        setSearchParams(nextParams);
+    };
+
+    /* Remove a specific filter value or an entire filter key (for filter checkboxes) */
+    const removeFilter = (key: FilterKey, value?: string) => {
+        const nextParams = new URLSearchParams(searchParams);
+
+        if (value !== undefined) {
+            nextParams.delete(key, value);
+        } else {
+            nextParams.delete(key);
+        }
+
+        setSearchParams(nextParams);
+    };
+
+    /* Clear all search filters, but not any other params that might be */
+    const clearAllFilters = () => {
+        const nextParams = new URLSearchParams(searchParams);
+        ALLOWED_FILTER_KEYS.forEach((key) => nextParams.delete(key));
+        setSearchParams(nextParams);
+    };
+
 
     return {
         searchFilters,
         setSingleFilter,
+        toggleMultiFilter,
+        removeFilter,
+        clearAllFilters
     };
 };

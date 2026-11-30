@@ -7,7 +7,10 @@ import { SearchInputBar } from "./SearchInputBar";
 import { FormEvent, useEffect, useState } from "react";
 
 /* Import hooks */
-import { FilterKey, useSearchFilters } from "hooks/useSearchFilters";
+import { useSearchFilters } from "hooks/useSearchFilters";
+
+/* Import types */
+import { FilterKey } from "types/searchFilterTypes";
 
 export const TextSearchFilter = () => {
     /* Hooks */

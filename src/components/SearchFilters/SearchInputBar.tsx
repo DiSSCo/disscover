@@ -8,14 +8,15 @@ export const SearchInputBar = ({
     setInputValue,
 }: SearchInputBarProps) => {
     return (
-        <div>
+        <search>
             <input
-                type="text"
+                type="search"
                 value={value}
                 placeholder="Search..."
                 className="form-input"
                 onChange={(e) => setInputValue(e.target.value.toString())}
+                aria-label="Search filter input bar to search for digital specimen"
             />
-        </div>
+        </search>
     );
 };

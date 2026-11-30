@@ -8,7 +8,7 @@ export const SearchInputBar = ({
     setInputValue,
 }: SearchInputBarProps) => {
     return (
-        <div>
+        <search>
             <input
                 type="search"
                 value={value}
@@ -17,6 +17,6 @@ export const SearchInputBar = ({
                 onChange={(e) => setInputValue(e.target.value.toString())}
                 aria-label="Search filter input bar to search for digital specimen"
             />
-        </div>
+        </search>
     );
 };

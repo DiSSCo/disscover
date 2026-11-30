@@ -30,6 +30,18 @@ export const useSearchFilters = () => {
         return filters;
     }, [searchParams]);
 
+    /* Returns a string that contains the search params in URLSearchParams format i.e. ?country=Belgium&country=France */
+    const searchString = useMemo(() => {
+        const params = new URLSearchParams();
+
+        Object.entries(searchFilters).forEach(([key, values]) => {
+            values.forEach((value) => params.append(key, value));
+        });
+
+        const queryString = params.toString();
+        return queryString ? `?${queryString}` : "";
+    }, [searchFilters]);
+
     /* Set or replace a single filter value */
     const setSingleFilter = (
         key: FilterKey,
@@ -53,9 +65,9 @@ export const useSearchFilters = () => {
         setSearchParams(nextParams);
     };
 
-
     return {
         searchFilters,
         setSingleFilter,
+        searchString
     };
 };

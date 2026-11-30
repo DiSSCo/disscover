@@ -19,8 +19,8 @@ export const Search = () => {
     const maxPerPage = 100;
 
     /* Hooks */
-    const { searchFilters } = useSearchFilters();
-    const { data: allDigitalSpecimens, meta } = useDigitalSpecimens({ pageSize: maxPerPage, pageNumber: currentPage, searchFilters });
+    const { searchString } = useSearchFilters();
+    const { data: allDigitalSpecimens, meta } = useDigitalSpecimens({ pageSize: maxPerPage, pageNumber: currentPage, searchString });
 
     /* Use pagination */
     const { currentItems, totalAmount } = paginateItems(allDigitalSpecimens, currentPage, maxPerPage, meta?.totalRecords);

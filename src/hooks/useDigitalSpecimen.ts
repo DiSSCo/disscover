@@ -11,9 +11,6 @@ import { getDigitalSpecimenAggregations } from 'services/digitalSpecimenService/
 import { mapDigitalSpecimen, mapDigitalSpecimenMedia, mapEntityRelationships, mapIdentificationData } from 'utils/DataMappers/digitalSpecimenDataMapper';
 import { LONG_STALE_TIME, LONG_GC_TIME } from "utils/Constants";
 
-/* Import types */
-import { SearchFilters } from 'app/Types';
-
 type UseDigitalSpecimenOptions = {
     doi: string;
     version?: number;
@@ -58,12 +55,12 @@ export const useDigitalSpecimenVersions = ({
 
 /* UseQuery hook to retrieve (or: search) digital specimens, either all or based on search filters */
 export const useDigitalSpecimens = ({
-    pageSize, pageNumber, searchFilters
-}: { searchFilters?: SearchFilters, pageSize: number, pageNumber?: number }) => {
+    pageSize, pageNumber, searchString
+}: { searchString?: string, pageSize: number, pageNumber?: number }) => {
 
     const queryResult = useQuery({
-        queryKey: ['digitalSpecimens', { pageSize, pageNumber, searchFilters }],
-        queryFn: () => getDigitalSpecimens({ pageSize, pageNumber, searchFilters }),
+        queryKey: ['digitalSpecimens', { pageSize, pageNumber, searchString }],
+        queryFn: () => getDigitalSpecimens({ pageSize, pageNumber, searchString }),
     });
 
     /* Catching both data and meta data for pagination */
@@ -75,9 +72,11 @@ export const useDigitalSpecimens = ({
 }
 
 /* UseQuery hook to retrieve aggregations of all digital specimens, either all or based on search filters */
-export const useDigitalSpecimenAggregations = ({ activeFilter, searchFilters }: { activeFilter?: string, searchFilters?: SearchFilters }) => {
+export const useDigitalSpecimenAggregations = ({
+    activeFilter, searchString
+}: { activeFilter?: string, searchString?: string } = {}) => {
     return useQuery({
-        queryKey: ['digitalSpecimenAggregations', { activeFilter, searchFilters }],
-        queryFn: () => getDigitalSpecimenAggregations({ activeFilter, searchFilters }),
+        queryKey: ['digitalSpecimenAggregations', { activeFilter, searchString }],
+        queryFn: () => getDigitalSpecimenAggregations({ activeFilter, searchString }),
     });
 }

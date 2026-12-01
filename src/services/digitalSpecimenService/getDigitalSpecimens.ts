@@ -1,6 +1,3 @@
-/* Import types */
-import { SearchFilters } from "app/Types";
-
 /* Import services */
 import apiClient from "services/apiClient";
 
@@ -9,25 +6,13 @@ import apiClient from "services/apiClient";
  * Takes pageSize, pageNumber and searchFilters as a parameter object
  * @returns An array with digital specimen objects
  */
-export const getDigitalSpecimens = async ({ pageSize, pageNumber = 1, searchFilters }:
-    { searchFilters?: SearchFilters, pageSize: number, pageNumber?: number }
+export const getDigitalSpecimens = async ({ pageSize, pageNumber = 1, searchString }:
+    { searchString?: string, pageSize: number, pageNumber?: number }
 ) => {
-    let filters: string = '';
-    const endPoint = `digital-specimen/v1/search${filters}`;
-
-    if (searchFilters) {
-        /* For each filter */
-        Object.entries(searchFilters).forEach(([key, values], index) => {
-            /* Apply each value */
-            values.forEach((value, valueIndex) => {
-                filters = filters.concat(`${(index > 0 || valueIndex > 0) ? '&' : '?'}${key}=${encodeURIComponent(value)}`);
-            });
-        });
-    };
 
     try {
         /* Call service and wait for response */
-        const response = await apiClient.get(endPoint, {
+        const response = await apiClient.get(`digital-specimen/v1/search${searchString}`, {
             params: {
                 pageSize,
                 pageNumber

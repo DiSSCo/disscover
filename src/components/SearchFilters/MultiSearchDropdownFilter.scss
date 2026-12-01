@@ -1,5 +1,5 @@
 .dropdown-content {
-    margin-block-start: 16px;
+    margin-block-start: var(--spacing-m);
     .dropdown-item {
         display: flex;
         margin-block-end: var(--spacing-sm);

@@ -6,6 +6,7 @@ import { getDigitalSpecimenComplete } from 'services/digitalSpecimenService/getD
 import { getDigitalSpecimenVersions } from 'services/digitalSpecimenService/getDigitalSpecimenVersions';
 import { getDigitalSpecimens } from 'services/digitalSpecimenService/getDigitalSpecimens';
 import { getDigitalSpecimenAggregations } from 'services/digitalSpecimenService/getDigitalSpecimenAggregations';
+import { getDigitalSpecimenSearchTermAggregations } from 'services/digitalSpecimenService/getDigitalSpecimenSearchTermAggregations';
 
 /* Import utils */
 import { mapDigitalSpecimen, mapDigitalSpecimenMedia, mapEntityRelationships, mapIdentificationData } from 'utils/DataMappers/digitalSpecimenDataMapper';
@@ -78,5 +79,15 @@ export const useDigitalSpecimenAggregations = ({
     return useQuery({
         queryKey: ['digitalSpecimenAggregations', { activeFilter, searchString }],
         queryFn: () => getDigitalSpecimenAggregations({ activeFilter, searchString }),
+    });
+}
+
+export const useDigitalSpecimenSearchTermAggregations = (
+    { searchFilterName, value
+}: { searchFilterName: string, value: string }) => {
+    return useQuery({
+        queryKey: ['digitalSpecimenSearchTermAggregations', { searchFilterName, value }],
+        queryFn: () => getDigitalSpecimenSearchTermAggregations({ searchFilterName, value }),
+        enabled: (Boolean(searchFilterName) && Boolean(value))
     });
 }

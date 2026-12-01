@@ -1,5 +1,5 @@
 /* Import dependencies */
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 
 /* Import components */
 import { ChevronDownIcon, Cross1Icon } from '@radix-ui/react-icons';
@@ -10,7 +10,10 @@ import { SearchInputBar } from './SearchInputBar';
 import './MultiSearchDropdownFilter.scss';
 
 /* Import hooks */
-import { useDigitalSpecimenAggregations } from 'hooks/useDigitalSpecimen';
+import {
+    useDigitalSpecimenAggregations,
+    useDigitalSpecimenSearchTermAggregations,
+} from 'hooks/useDigitalSpecimen';
 import { useSearchFilters } from 'hooks/useSearchFilters';
 
 /* Import types */
@@ -23,112 +26,80 @@ type MultiSearchDropdownFilterProps = {
 
 export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterProps) => {
     /* Base variables */
-    const [searchValue, setSearchValue] = useState<string>('');
-    const [selectedValues, setSelectedValues] = useState<string[]>([]);
-    const numberOfSelectedValues = Object.entries(selectedValues).length;
-
+    const [searchValue, setSearchValue] = useState('');
+    
     /* Hooks */
     const { searchFilters, toggleMultiFilter, clearAllFilters } = useSearchFilters();
     const { data: aggregations } = useDigitalSpecimenAggregations({ activeFilter: filter.key });
-    
-    /* Set current aggregations */
-    const currentAggregations: Record<string, number> | undefined =
-        aggregations?.data?.attributes?.[filter.key];
+    const { data: searchTermAggregations } = useDigitalSpecimenSearchTermAggregations({
+        searchFilterName: filter.key,
+        value: searchValue,
+    });
 
-    /* When filter is selected, handleCheckboxChange is called to set the selected values, even when the key already contains a value, and add them to the searchParams*/
-    const handleCheckboxChange = (value: string) => {
-        setSelectedValues((prev) =>
-            prev.includes(value)
-                ? prev.filter((item) => item !== value)
-                : [value, ...prev]
-        );
-        toggleMultiFilter(filter.key, value );
-    };
+    const selectedValues = searchFilters[filter.key] ?? [];
+    const selectedCount = selectedValues.length;
 
-    /* Use effect in place that takes a look at the searchParams and applies the searchFilters from the searchParams to the ui components */
-    useEffect(() => {
-        if (Object.entries(searchFilters).length > 0) {
-            searchFilters[filter.key].forEach((value) => {
-                if (!selectedValues.includes(value)) {
-                    setSelectedValues((prev) =>
-                        prev.includes(value)
-                            ? prev.filter((item) => item !== value)
-                            : [value, ...prev]
-                    );
-                }
-            })
-        }
-    }, [searchFilters]);
+    // Pick search results when typing, otherwise fall back to default aggregations
+    const activeAggregations = (
+        searchValue.trim()
+            ? searchTermAggregations?.data?.attributes?.[filter.key]
+            : aggregations?.data?.attributes?.[filter.key]
+    ) as Record<string, number> | undefined;
 
-    /* Sort items so that the checked items will be added to the top of the list */
     const sortedAndFilteredOptions = useMemo(() => {
-        if (!currentAggregations) return [];
+        if (!activeAggregations) return [];
 
-        return Object.entries(currentAggregations)
-            /* Sort so checked item appears first */
-            .sort(([valueA], [valueB]) => {
-                const isAChecked = selectedValues.includes(valueA);
-                const isBChecked = selectedValues.includes(valueB);
+        const getRank = (val: string) => {
+            const index = selectedValues.indexOf(val);
+            return index === -1 ? Infinity : index;
+        };
 
-                if (isAChecked !== isBChecked) {
-                    return isAChecked ? -1 : 1;
-                }
-
-                /* Keep most recently checked item at the top */
-                if (isAChecked && isBChecked) {
-                    return selectedValues.indexOf(valueA) - selectedValues.indexOf(valueB);
-                }
-
-                return 0;
-            });
-    }, [currentAggregations, selectedValues]);
-
-    /* Clear all selected values from local state & from the searchParams */
-    const clearAllSelectedValues = () => {
-        setSelectedValues([]);
-        clearAllFilters();
-    }
+        return Object.entries(activeAggregations).sort(([a], [b]) => getRank(a) - getRank(b));
+    }, [activeAggregations, selectedValues]);
 
     return (
         <Popover.Root>
             <Popover.Trigger>
-                    <Button variant={ numberOfSelectedValues === 0 ? "outline" : "solid"}>
-                        {filter.title} { numberOfSelectedValues > 0 ? '(' + numberOfSelectedValues + ')' : ''}
-                        <ChevronDownIcon />
-                    </Button>
+                <Button variant={selectedCount === 0 ? 'outline' : 'solid'}>
+                    {filter.title}
+                    {selectedCount > 0 && ` (${selectedCount})`}
+                    <ChevronDownIcon />
+                </Button>
             </Popover.Trigger>
-                {numberOfSelectedValues > 0 &&
-                    <Button onClick={clearAllSelectedValues} variant="soft">
-                        <Cross1Icon></Cross1Icon>
-                    </Button>
-                }
+
+            {selectedCount > 0 && (
+                <Button onClick={clearAllFilters} variant="soft">
+                    <Cross1Icon />
+                </Button>
+            )}
+
             <Popover.Content width="360px">
                 <div className="dropdown-header">
                     <p className="dropdown-title">{filter.title}</p>
-                    {selectedValues.length != 0 && <Button variant="ghost" onClick={clearAllSelectedValues}>Clear</Button>}
+                    {selectedCount > 0 && (
+                        <Button variant="ghost" onClick={clearAllFilters}>
+                            Clear
+                        </Button>
+                    )}
                 </div>
-                <SearchInputBar
-                    value={searchValue}
-                    setInputValue={setSearchValue}
-                />
+
+                <SearchInputBar value={searchValue} setInputValue={setSearchValue} />
+
                 <div className="dropdown-content">
-                    {sortedAndFilteredOptions.map(([value, aggregation]) => {
-                        const isChecked = selectedValues.includes(value);
+                    {sortedAndFilteredOptions.map(([value, count]) => {
+                        const inputId = `${filter.key}-${value}`;
 
                         return (
                             <div className="dropdown-item" key={value}>
                                 <input
                                     type="checkbox"
-                                    id={`${filter.key}-${value}`}
-                                    checked={isChecked}
-                                    onChange={() => handleCheckboxChange(value)}
+                                    id={inputId}
+                                    checked={selectedValues.includes(value)}
+                                    onChange={() => toggleMultiFilter(filter.key, value)}
                                 />
-                                <label
-                                    htmlFor={`${filter.key}-${value}`}
-                                    className="dropdown-filter-label"
-                                >
+                                <label htmlFor={inputId} className="dropdown-filter-label">
                                     <span className="dropdown-filter-key">{value}</span>
-                                    <span className="dropdown-filter-value">{aggregation}</span>
+                                    <span className="dropdown-filter-value">{count}</span>
                                 </label>
                             </div>
                         );

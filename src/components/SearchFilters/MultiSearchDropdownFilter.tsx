@@ -1,5 +1,5 @@
 /* Import dependencies */
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 
 /* Import components */
 import { ChevronDownIcon, Cross1Icon } from '@radix-ui/react-icons';
@@ -27,6 +27,8 @@ type MultiSearchDropdownFilterProps = {
 export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterProps) => {
     /* Base variables */
     const [searchValue, setSearchValue] = useState('');
+    const [open, setOpen] = useState(false); /* Popover open status */
+    const [knownCounts, setKnownCounts] = useState<Record<string, number>>({});
     
     /* Hooks */
     const { searchFilters, toggleMultiFilter, addMultiFilters, clearAllFilters } = useSearchFilters();
@@ -46,6 +48,17 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
             : aggregations?.data?.attributes?.[filter.key]
     ) as Record<string, number> || {};
 
+    // Record counts whenever aggregations or searchTermAggregations arrive
+    const currentSource = searchValue.trim()
+        ? searchTermAggregations?.data?.attributes?.[filter.key]
+        : aggregations?.data?.attributes?.[filter.key];
+
+    useEffect(() => {
+        if (currentSource) {
+            setKnownCounts((prev) => ({ ...prev, ...currentSource }));
+        }
+    }, [currentSource]);
+
     /**
      * Method that sorts and filters the current filter options with their aggregations
      * A checked array and an unchecked array are created, and places the checked array
@@ -53,26 +66,34 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
      * @returns A new array with checked items first and unchecked items second
      */
     const sortedAndFilteredOptions = useMemo(() => {
-        if (!activeAggregations) return [];
+        const activeAggregations = (currentSource as Record<string, number>) || {};
     
-        const checked = selectedValues
-            .filter((value) => value in activeAggregations)
-            .map((value) => [value, activeAggregations[value]] as [string, number]);
+        const checked = selectedValues.map(
+            (value) => [value, activeAggregations[value] ?? knownCounts[value] ?? 0] as [string, number]
+        );
     
         const unchecked = Object.entries(activeAggregations).filter(
             ([value]) => !selectedValues.includes(value)
         );
     
         return [...checked, ...unchecked];
-    }, [activeAggregations, selectedValues]);
+    }, [currentSource, selectedValues, knownCounts]);
 
     /* Select all found filter options at once, i.e. BE would add every filter option starting with BE that is found */
     const selectAllFilterOptions = () => {
         addMultiFilters(filter.key, Object.keys(activeAggregations));
     };
 
+    /* Control popover open behavior */
+    const handleOpenChange = (nextOpen: boolean) => {
+        setOpen(nextOpen);
+        if (!nextOpen) {
+            setSearchValue('');
+        }
+    };
+
     return (
-        <Popover.Root onOpenChange={() => setSearchValue('')}>
+        <Popover.Root open={open} onOpenChange={handleOpenChange}>
             <Popover.Trigger>
                 <Button variant={selectedCount === 0 ? 'outline' : 'solid'}>
                     {filter.title}

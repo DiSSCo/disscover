@@ -79,6 +79,22 @@ export const useSearchFilters = () => {
         setSearchParams(nextParams);
     };
 
+    /* Add multiple filter values at once and check on checked values*/
+    const addMultiFilters = (key: FilterKey, values: string[]) => {
+        setSearchParams((prevParams) => {
+            const nextParams = new URLSearchParams(prevParams);
+            const existing = new Set(nextParams.getAll(key));
+    
+            values.forEach((value) => {
+                if (!existing.has(value)) {
+                    nextParams.append(key, value);
+                }
+            });
+    
+            return nextParams;
+        });
+    };
+
     /* Remove a specific filter value or an entire filter key (for filter checkboxes) */
     const removeFilter = (key: FilterKey, value?: string) => {
         const nextParams = new URLSearchParams(searchParams);
@@ -105,6 +121,7 @@ export const useSearchFilters = () => {
         toggleMultiFilter,
         removeFilter,
         clearAllFilters,
-        searchString
+        searchString,
+        addMultiFilters
     };
 };

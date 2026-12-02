@@ -1,37 +1,45 @@
-.dropdown-content {
-    margin-block-start: 16px;
-    .dropdown-item {
-        display: flex;
-        margin-block-end: var(--spacing-sm);
-        
-    
-        .dropdown-filter-label {
+.rt-PopperContent {
+    width: var(--medium-card-width);
+
+    .dropdown-content {
+        margin-block-start: var(--spacing-m);
+        .dropdown-item {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            margin-inline-start: var(--spacing-sm);
-        
-            .dropdown-filter-key {
-                font-size: var(--sm-font-size);
-            }
+            margin-block-end: var(--spacing-sm);
             
-            .dropdown-filter-value {
-                font-size: var(--xs-font-size);
-                color: var(--dark-gray);
+        
+            .dropdown-filter-label {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+                margin-inline-start: var(--spacing-sm);
+            
+                .dropdown-filter-key {
+                    font-size: var(--sm-font-size);
+                }
+                
+                .dropdown-filter-value {
+                    font-size: var(--xs-font-size);
+                    color: var(--dark-gray);
+                }
             }
         }
     }
-}
+    
+    .dropdown-header {
+        margin-block-end: var(--spacing-m);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    
+        .dropdown-title {
+            font-size: var(--md-font-size);
+            font-weight: var(--medium-font-weight);
+        }
 
-.dropdown-header {
-    margin-block-end: var(--spacing-m);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    .dropdown-title {
-        font-size: var(--md-font-size);
-        font-weight: var(--medium-font-weight);
+        .dropdown-option-buttons > button {
+            margin-inline-start: var(--spacing-xs);
+        }
     }
 }

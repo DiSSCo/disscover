@@ -90,3 +90,12 @@ CVE-2026-9947
 
 # libxslt included in the image, cannot fix Nov-18-2026
 CVE-2026-125350
+
+# busybox included in the image, cannot fix Dec-2-2026
+CVE-2026-140044
+
+# busybox-binsh included in the image, cannot fix Dec-2-2026
+CVE-2026-140044
+
+# ssl_client included in the image, cannot fix Dec-2-2026
+CVE-2026-140044

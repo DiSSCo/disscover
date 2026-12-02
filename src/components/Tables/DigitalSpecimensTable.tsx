@@ -48,7 +48,7 @@ const DigitalSpecimensTable = ({currentItems }: Props) => {
                             }
                             </Table.Cell>
                             <Table.Cell>
-                                <span id="updated-date">{collection.attributes['ods:hasEvents']?.[0]?.['dwc:eventDate'] ? collection.attributes['ods:hasEvents'][0]['dwc:eventDate'].split('-')[0].trim() : 'Unknown'}</span>
+                                <span id="event-date">{collection.attributes['ods:hasEvents']?.[0]?.['dwc:eventDate'] ? collection.attributes['ods:hasEvents'][0]['dwc:eventDate'].split('-')[0].trim() : 'Unknown'}</span>
                             </Table.Cell>
                             <Table.Cell>
                             { collection.attributes['ods:hasIdentifications']?.[0]?.['dwc:typeStatus'] && 

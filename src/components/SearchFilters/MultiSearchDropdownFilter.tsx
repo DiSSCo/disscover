@@ -71,6 +71,9 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
         const checked = selectedValues.map(
             (value) => [value, activeAggregations[value] ?? knownCounts[value] ?? 0] as [string, number]
         );
+        // const checked = selectedValues
+        //     .filter((value) => value in currentAggregations)
+        //     .map<[string, number]>((value) => [value, currentAggregations[value]]);
     
         const unchecked = Object.entries(activeAggregations).filter(
             ([value]) => !selectedValues.includes(value)

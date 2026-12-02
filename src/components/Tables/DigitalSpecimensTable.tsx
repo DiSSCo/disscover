@@ -6,6 +6,9 @@ import { Badge, Table } from "@radix-ui/themes";
 import { RetrieveEnvVariable } from "app/Utilities";
 import { Link } from "react-router-dom";
 
+/* Import styling */
+import './DigitalSpecimensTable.scss';
+
 type Props = {
     currentItems: any;
 }
@@ -40,15 +43,15 @@ const DigitalSpecimensTable = ({currentItems }: Props) => {
                                 </Link>
                             </Table.RowHeaderCell>
                             <Table.Cell>
-                            { collection.attributes['ods:hasEvents'][0]['ods:hasLocation']['dwc:country'] &&
+                            { collection.attributes['ods:hasEvents']?.[0]?.['ods:hasLocation']?.['dwc:country'] &&
                                 <span>{collection.attributes['ods:hasEvents'][0]['ods:hasLocation']['dwc:country']}</span>
                             }
                             </Table.Cell>
                             <Table.Cell>
-                                <span id="updated-date">{collection.attributes['ods:hasEvents'][0]['dwc:eventDate'] ? collection.attributes['ods:hasEvents'][0]['dwc:eventDate'].split('-')[0].trim() : 'Unknown'}</span>
+                                <span id="updated-date">{collection.attributes['ods:hasEvents']?.[0]?.['dwc:eventDate'] ? collection.attributes['ods:hasEvents'][0]['dwc:eventDate'].split('-')[0].trim() : 'Unknown'}</span>
                             </Table.Cell>
                             <Table.Cell>
-                            { collection.attributes['ods:hasIdentifications'][0]['dwc:typeStatus'] && 
+                            { collection.attributes['ods:hasIdentifications']?.[0]?.['dwc:typeStatus'] && 
                                 <Badge color="sky" variant="solid">{collection.attributes['ods:hasIdentifications'][0]['dwc:typeStatus']}</Badge>}
                             </Table.Cell>
                             <Table.Cell>

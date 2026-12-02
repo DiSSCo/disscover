@@ -15,5 +15,11 @@ header {
     }
     .search-header-bottom-btns {
         margin-block-start: var(--spacing-m);
+        display: flex;
+        align-items: center;
+
+        :not(:first-child).search-filter-btn, .clear-all-filters-btn {
+            margin-inline-start: var(--spacing-sm);
+        }
     }
 }

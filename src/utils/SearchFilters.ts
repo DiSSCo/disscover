@@ -6,5 +6,11 @@ export const SearchFilters: SearchFilter[] = [
     },
     {
         key: 'typeStatus', title: 'Type status'
+    },
+    {
+        key: 'organisationName', title: 'Organisation'
+    },
+    {
+        key: 'sourceSystemName', title: 'Source System'
     }
 ]

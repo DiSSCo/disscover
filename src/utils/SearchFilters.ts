@@ -12,5 +12,8 @@ export const SearchFilters: SearchFilter[] = [
     },
     {
         key: 'sourceSystemName', title: 'Source System'
+    },
+    {
+        key: 'license', title: 'License'
     }
 ]

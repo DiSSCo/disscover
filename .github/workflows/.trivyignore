@@ -45,10 +45,12 @@ CVE-2026-112366
 
 # Vulnerabilities in Image
 # libcrypto3 included in the image, cannot fix Aug-26-2026
-CVE-2026-14456
+CVE-2026-107494
+CVE-2026-124709
 
 # libssl3 included in the image, cannot fix Aug-26-2026
-CVE-2026-14456
+CVE-2026-107494
+CVE-2026-124709
 
 # libxml2 included in the image, cannot fix Jun-12-2026
 CVE-2026-6732
@@ -88,3 +90,12 @@ CVE-2026-9947
 
 # libxslt included in the image, cannot fix Nov-18-2026
 CVE-2026-125350
+
+# busybox included in the image, cannot fix Dec-2-2026
+CVE-2026-140044
+
+# busybox-binsh included in the image, cannot fix Dec-2-2026
+CVE-2026-140044
+
+# ssl_client included in the image, cannot fix Dec-2-2026
+CVE-2026-140044

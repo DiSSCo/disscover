@@ -1,5 +1,5 @@
 /* Import dependencies */
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useRef } from 'react';
 
 /* Import components */
 import { ChevronDownIcon, Cross1Icon } from '@radix-ui/react-icons';
@@ -27,8 +27,6 @@ type MultiSearchDropdownFilterProps = {
 export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterProps) => {
     /* Base variables */
     const [searchValue, setSearchValue] = useState('');
-    const [open, setOpen] = useState(false); /* Popover open status */
-    const [knownCounts, setKnownCounts] = useState<Record<string, number>>({});
     
     /* Hooks */
     const { searchFilters, searchString, toggleMultiFilter, addMultiFilters, removeFilter, clearAllFilters } = useSearchFilters();
@@ -38,26 +36,21 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
         value: searchValue,
     });
 
-    const selectedValues = searchFilters[filter.key] ?? [];
+    const selectedValues = searchFilters[filter.key] ?? []; /* Contains the selectedValues at any point */
     const selectedCount = selectedValues.length;
+    const aggregationsCache = useRef<Record<string, number>>({}); /* Contains the selected aggregations including numbers */
 
     /* Pick search results when typing, otherwise fall back to default aggregations */
-    const activeAggregations = (
+    const currentOptions = (
         searchValue.trim()
             ? searchTermAggregations?.data?.attributes?.[filter.key]
             : aggregations?.data?.attributes?.[filter.key]
-    ) as Record<string, number> || {};
+    ) as Record<string, number> | undefined;
 
-    // Record counts whenever aggregations or searchTermAggregations arrive
-    const currentSource = searchValue.trim()
-        ? searchTermAggregations?.data?.attributes?.[filter.key]
-        : aggregations?.data?.attributes?.[filter.key];
-
-    useEffect(() => {
-        if (currentSource) {
-            setKnownCounts((prev) => ({ ...prev, ...currentSource }));
-        }
-    }, [currentSource]);
+    /* Update cache to keep track of previously selected items and to not lose them in new response */
+    if (currentOptions) {
+        Object.assign(aggregationsCache.current, currentOptions);
+    }
 
     /**
      * Method that sorts and filters the current filter options with their aggregations
@@ -65,35 +58,26 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
      * items at the top of the list
      * @returns A new array with checked items first and unchecked items second
      */
-    const sortedAndFilteredOptions = useMemo(() => {
-        const activeAggregations = (currentSource as Record<string, number>) || {};
-    
-        const checked = selectedValues.map(
-            (value) => [value, activeAggregations[value] ?? knownCounts[value] ?? 0] as [string, number]
-        );
-    
-        const unchecked = Object.entries(activeAggregations).filter(
-            ([value]) => !selectedValues.includes(value)
-        );
+    const options = useMemo(() => {
+        const entries = Object.entries(currentOptions ?? {});
+        const checked = selectedValues.map((value) => ({
+            value,
+            count: currentOptions?.[value] ?? aggregationsCache.current[value],
+        }));
+        const unchecked = entries
+            .filter(([value]) => !selectedValues.includes(value))
+            .map(([value, count]) => ({ value, count }));
     
         return [...checked, ...unchecked];
-    }, [currentSource, selectedValues, knownCounts]);
+    }, [currentOptions, selectedValues]);
 
     /* Select all found filter options at once, i.e. BE would add every filter option starting with BE that is found */
     const selectAllFilterOptions = () => {
-        addMultiFilters(filter.key, Object.keys(activeAggregations));
-    };
-
-    /* Control popover open behavior */
-    const handleOpenChange = (nextOpen: boolean) => {
-        setOpen(nextOpen);
-        if (!nextOpen) {
-            setSearchValue('');
-        }
+        addMultiFilters(filter.key, Object.keys(currentOptions ?? {}));
     };
 
     return (
-        <Popover.Root open={open} onOpenChange={handleOpenChange}>
+        <Popover.Root>
             <Popover.Trigger>
                 <Button variant={selectedCount === 0 ? 'outline' : 'solid'} className="search-filter-btn">
                     {filter.title}
@@ -112,8 +96,8 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
                 <div className="dropdown-header">
                     <p className="dropdown-title">{filter.title}</p>
                     <div className="dropdown-option-buttons">
-                    { searchValue && (Object.entries(activeAggregations).length > 0) && (
-                        <Button variant="ghost" onClick={selectAllFilterOptions} className="select-all-btn">
+                    {searchValue.trim() && Object.keys(currentOptions ?? {}).length > 0 && (
+                        <Button variant="ghost" onClick={selectAllFilterOptions}>
                             Select all
                         </Button>
                     )}
@@ -128,7 +112,7 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
                 <SearchInputBar value={searchValue} setInputValue={setSearchValue} />
 
                 <div className="dropdown-content">
-                    {sortedAndFilteredOptions.map(([value, count]) => {
+                    {options.map(({ value, count }) => {
                         const inputId = `${filter.key}-${value}`;
 
                         return (
@@ -141,7 +125,9 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
                                 />
                                 <label htmlFor={inputId} className="dropdown-filter-label">
                                     <span className="dropdown-filter-key">{value}</span>
-                                    <span className="dropdown-filter-value">{count}</span>
+                                    {count !== undefined && (
+                                        <span className="dropdown-filter-value">{count}</span>
+                                    )}
                                 </label>
                             </div>
                         );

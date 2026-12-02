@@ -8,7 +8,7 @@ import apiClient from "services/apiClient";
  * @param searchFilters Object containing all search filters we should take into account
  * @returns Aggregations object with aggregations based on the query for all digital specimen
  */
-export const getDigitalSpecimenAggregations = async ({ activeFilter, searchString }: { activeFilter?: string, searchString?: string }) => {
+export const getDigitalSpecimenAggregations = async ({ activeFilter, searchString = '' }: { activeFilter?: string, searchString?: string }) => {
     /* Base variables */
     let endpoint: string;
 

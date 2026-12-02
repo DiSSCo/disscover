@@ -13,6 +13,10 @@ const MIDS_URL = 'https://mids.tdwg.org/information-elements/index.html#4-mids-l
 const W3C_ANNO_JSONID_URL = 'http://www.w3.org/ns/anno.jsonld';
 const W3C_MEDIA_FRAGS_URL = 'http://www.w3.org/TR/media-frags/';
 
+/* Search filter consts */
+/* The allowed search filter keys for security */
+const ALLOWED_FILTER_KEYS = ['q', 'country'] as const;
+
 export {
     LONG_STALE_TIME,
     LONG_GC_TIME,
@@ -20,6 +24,7 @@ export {
     SHORT_GC_TIME,
     OSD_URL,
     MIDS_URL,
+    ALLOWED_FILTER_KEYS,
     W3C_ANNO_JSONID_URL,
     W3C_MEDIA_FRAGS_URL
 }

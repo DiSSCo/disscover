@@ -29,8 +29,8 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
     const [searchValue, setSearchValue] = useState('');
     
     /* Hooks */
-    const { searchFilters, toggleMultiFilter, addMultiFilters, clearAllFilters } = useSearchFilters();
-    const { data: aggregations } = useDigitalSpecimenAggregations({ activeFilter: filter.key });
+    const { searchFilters, searchString, toggleMultiFilter, addMultiFilters, removeFilter, clearAllFilters } = useSearchFilters();
+    const { data: aggregations } = useDigitalSpecimenAggregations({ activeFilter: filter.key, searchString });
     const { data: searchTermAggregations } = useDigitalSpecimenSearchTermAggregations({
         searchFilterName: filter.key,
         value: searchValue,
@@ -79,7 +79,7 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
     return (
         <Popover.Root>
             <Popover.Trigger>
-                <Button variant={selectedCount === 0 ? 'outline' : 'solid'}>
+                <Button variant={selectedCount === 0 ? 'outline' : 'solid'} className="search-filter-btn">
                     {filter.title}
                     {selectedCount > 0 && ` (${selectedCount})`}
                     <ChevronDownIcon />
@@ -87,7 +87,7 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
             </Popover.Trigger>
 
             {selectedCount > 0 && (
-                <Button onClick={clearAllFilters} variant="soft">
+                <Button onClick={() => removeFilter(filter.key)} variant="soft">
                     <Cross1Icon />
                 </Button>
             )}

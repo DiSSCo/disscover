@@ -12,10 +12,12 @@ import "./SearchHeader.scss";
 
 /* Import utils */
 import { SearchFilters } from "utils/SearchFilters";
+import { useSearchFilters } from "hooks/useSearchFilters";
 
 export const SearchHeader = () => {
     /* Hooks */
     const { copy, hasCopied } = useClipboard();
+    const { searchFilters, clearAllFilters } = useSearchFilters();
 
     /* Base variables */
     const currentUrl = `${globalThis.location.origin}${location.pathname}${location.search}`;
@@ -43,7 +45,10 @@ export const SearchHeader = () => {
                         ></MultiSearchDropdownFilter>
                     )
                 })}
-                
+                {/* Clear all active filters */}
+                { Object.entries(searchFilters).length > 0 &&
+                    <Button variant="ghost" onClick={clearAllFilters} className="clear-all-filters-btn">Clear all</Button>
+                }
             </div>
         </header>
     )

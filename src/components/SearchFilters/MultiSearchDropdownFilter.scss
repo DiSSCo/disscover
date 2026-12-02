@@ -6,7 +6,6 @@
         .dropdown-item {
             display: flex;
             margin-block-end: var(--spacing-sm);
-            
         
             .dropdown-filter-label {
                 display: flex;
@@ -17,6 +16,7 @@
             
                 .dropdown-filter-key {
                     font-size: var(--sm-font-size);
+                    white-space: initial;
                 }
                 
                 .dropdown-filter-value {

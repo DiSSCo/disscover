@@ -83,7 +83,7 @@ export const useDigitalSpecimenAggregations = ({
 }
 
 /**
- * UseQuery hook to retrieve aggregations of based on a search term consisting of a name and value
+ * UseQuery hook to retrieve aggregations based on a search term consisting of a name and value
  * It is only called (or enabled) when both searchFilterName and value are available or change
  */
 export const useDigitalSpecimenSearchTermAggregations = (

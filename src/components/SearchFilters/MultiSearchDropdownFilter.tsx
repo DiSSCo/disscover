@@ -33,19 +33,25 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
         | Record<string, number>
         | undefined;
 
+    /**
+     * Method that sorts and filters the current filter options with their aggregations
+     * A checked array and an unchecked array are created, and places the checked array
+     * items at the top of the list
+     * @returns A new array with checked items first and unchecked items second
+     */
     const sortedAndFilteredOptions = useMemo(() => {
         if (!currentAggregations) return [];
-
-        const query = searchValue.trim().toLowerCase();
-        const getRank = (val: string) => {
-            const index = selectedValues.indexOf(val);
-            return index === -1 ? Infinity : index;
-        };
-
-        return Object.entries(currentAggregations)
-            .filter(([value]) => !query || value.toLowerCase().includes(query))
-            .sort(([a], [b]) => getRank(a) - getRank(b));
-    }, [currentAggregations, selectedValues, searchValue]);
+    
+        const checked = selectedValues
+            .filter((value) => value in currentAggregations)
+            .map((value) => [value, currentAggregations[value]] as [string, number]);
+    
+        const unchecked = Object.entries(currentAggregations).filter(
+            ([value]) => !selectedValues.includes(value)
+        );
+    
+        return [...checked, ...unchecked];
+    }, [currentAggregations, selectedValues]);
 
     return (
         <Popover.Root>
@@ -63,7 +69,7 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
                 </Button>
             )}
 
-            <Popover.Content width="360px">
+            <Popover.Content>
                 <div className="dropdown-header">
                     <p className="dropdown-title">{filter.title}</p>
                     {selectedCount > 0 && (

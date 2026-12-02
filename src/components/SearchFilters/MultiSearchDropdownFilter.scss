@@ -37,5 +37,9 @@
             font-size: var(--md-font-size);
             font-weight: var(--medium-font-weight);
         }
+
+        .dropdown-option-buttons > button {
+            margin-inline-start: var(--spacing-xs);
+        }
     }
 }

@@ -15,5 +15,8 @@ export const SearchFilters: SearchFilter[] = [
     },
     {
         key: 'license', title: 'License'
+    },
+    {
+        key: 'topicDiscipline', title: 'Topic Discipline', simpleFilter: true
     }
 ]

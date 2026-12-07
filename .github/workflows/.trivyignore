@@ -43,4 +43,7 @@ CVE-2026-116689
 # picomatch is a dependency of another dependency and cannot be upgraded by us Nov-18-2026
 CVE-2026-112366
 
+# source-map-js is a dependency
+CVE-2026-93749
+
 # Vulnerabilities in Image

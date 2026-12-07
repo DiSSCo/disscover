@@ -17,16 +17,6 @@
             border-radius: var(--border-radius-sm);
             border: 1px solid var(--medium-gray);
         }
-
-        .form-label {
-            display: block;
-            font-size: var(--sm-font-size);
-            font-weight: var(--medium-font-weight);
-            padding-block-end: var(--spacing-sm);
-            padding-block-start: var(--spacing-xl);
-            margin: 0;
-        }
-    
         .form-error {
             color: var(--error);
             padding: var(--spacing-sm);
@@ -40,49 +30,21 @@
     }
 }
 
+/* styling for all labels */
+.form-label {
+    display: block;
+    font-size: var(--sm-font-size);
+    font-weight: var(--medium-font-weight);
+    padding-block-end: var(--spacing-sm);
+    padding-block-start: var(--spacing-xl);
+    margin: 0;
+}
+
 #about-view {
     @extend .form-view-container;
 
     #form-description {
         height: var(--general-card-height);
-    }
-
-    .reference-type {
-        border: none;
-        padding: 0;
-        margin: 0;
-
-        .form-label {
-            font-size: var(--sm-font-size);
-            font-weight: var(--medium-font-weight);
-            padding-block-end: var(--spacing-sm);
-            padding-block-start: var(--spacing-xl);
-            display: block;
-            margin: 0;
-        }
-
-        .reference-type-wrapper {
-            max-width: var(--medium-card-width);
-
-            .reference-type-label {
-                display: block;
-                padding: var(--spacing-m);
-                border: 2px solid var(--indigo-9);
-                border-radius: var(--border-radius-md);
-                text-align: center;
-
-                .reference-type-title {
-                    font-size: var(--sm-font-size);
-                    font-weight: var(--medium-font-weight);
-                    margin: 0;
-                }
-
-                .reference-type-description {
-                    color: var(--dark-gray);
-                    font-size: var(--xs-font-size);
-                }
-            }
-        }
     }
 
     #form-type-subtitle {

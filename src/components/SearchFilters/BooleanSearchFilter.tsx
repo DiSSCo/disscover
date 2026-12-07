@@ -1,15 +1,13 @@
 /* Import components */
 import { ChevronDownIcon, Cross1Icon } from '@radix-ui/react-icons';
 import { Button, Popover } from '@radix-ui/themes';
+import { CustomRadioButton } from 'components/CustomComponents/CustomRadioButton/CustomRadioButton';
 
 /* Import hooks */
 import { useSearchFilters } from 'hooks/useSearchFilters';
 
 /* Import types */
 import { FilterKey } from 'types/searchFilterTypes';
-
-/* Import styling */
-import './BooleanSearchFilter.scss';
 
 /* Props */
 type BooleanSearchFilterProps = {
@@ -59,21 +57,16 @@ export const BooleanSearchFilter = ({ filter, options }: BooleanSearchFilterProp
                         const inputId = `${filter.key}-${option.value}`;
 
                         return (
-                            <div className={"boolean-item" + ' ' + (selectedValues.includes(option.value) ? 'active' : '')} key={inputId}>
-                                <input
-                                    type="radio"
-                                    name={filter.key}
-                                    id={inputId}
-                                    checked={selectedValues.includes(option.value)}
-                                    onChange={() => setSingleFilter(filter.key, option.value)}
-                                    className="boolean-checkbox"
-                                    value={option.value}
-                                />
-                                <label htmlFor={inputId} className="boolean-filter-label">
-                                    <span className="boolean-title">{option.option}</span>
-                                    <span className="boolean-description">{option.description}</span>
-                                </label>
-                            </div>
+                            <CustomRadioButton
+                                key={inputId}
+                                onChangeHandler={() => setSingleFilter(filter.key, option.value)}
+                                checked={selectedValues.includes(option.value)}
+                                option={option}
+                                name={filter.key}
+                                inputId={inputId}
+                                active={selectedValues.includes(option.value)}
+                            >
+                            </CustomRadioButton>
                         );
                     })}
                 </div>

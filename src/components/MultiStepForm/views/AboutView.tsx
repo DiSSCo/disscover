@@ -1,6 +1,9 @@
 /* Import styling */
 import "./Views.scss";
 
+/* Import components */
+import { CustomRadioButton } from "components/CustomComponents/CustomRadioButton/CustomRadioButton";
+
 /* AboutView interface */
 interface AboutViewProps {
     data: { title: string; description: string, type: string };
@@ -16,6 +19,9 @@ const AboutView = ({data, onUpdate, wasValidated}: AboutViewProps) => {
     /* Base variables */
     const isTitleInvalid = wasValidated && !data.title.trim();
     const isDescriptionInvalid = wasValidated && !data.description.trim();
+    const collectionTypes = [
+        { option: 'Reference Collection', description: 'When publishing a gold-standard collection for others to use as an identification key.', value: 'Reference Collection'}
+    ]
 
     return (
         <div id="about-view" className="form-view-container">
@@ -61,19 +67,24 @@ const AboutView = ({data, onUpdate, wasValidated}: AboutViewProps) => {
                 </div>
             </div>
 
-            <div className="reference-type">
-                <span className="form-label">Type</span>
-                <div className='reference-type-wrapper'>
-                    <div className="reference-type-label">
-                        <p className="reference-type-title">Reference Collection</p>
-                        <p className="reference-type-description">When publishing a gold-standard collection for others to use as an identification key.</p>
-                    </div>
-                </div>
+            <p className="form-label">Type</p>
+            { collectionTypes.map((option) => {
+                return (
+                    <CustomRadioButton
+                        key={option.option}
+                        option={option}
+                        inputId={option.option}
+                        name={option.option}
+                        active={true}
+                        
+                    >
+                    </CustomRadioButton>
+                )
+            })}
 
-                <p id="form-type-subtitle" className="form-note">
-                    Note: only Reference Collections are available at this time. Community Collections will be introduced in a future update.
-                </p>
-            </div>
+            <p id="form-type-subtitle" className="form-note">
+                Note: only Reference Collections are available at this time. Community Collections will be introduced in a future update.
+            </p>
         </div>
     )
 }

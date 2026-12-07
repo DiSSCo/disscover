@@ -1,42 +1,44 @@
-.boolean-item {
+.radio-button-item {
     display: block;
     position: relative;
+    border: var(--odd-spacing-xs) solid var(--gray-a5);
+    border-radius: var(--border-radius-md);
+    max-width: var(--medium-card-width);
+
     &:not(:last-child) {
-        margin-block-end: 12px;
+        margin-block-end: var(--spacing-sm);
     }
     &.active {
-        border: 2px solid var(--indigo-9);
+        border: var(--spacing-xxs) solid var(--indigo-9);
         border-radius: var(--border-radius-md);
     }
     &:hover {
-        border: 2px solid var(--indigo-9);
+        border: var(--spacing-xxs) solid var(--indigo-9);
         border-radius: var(--border-radius-md);
         cursor: pointer;
     }
 
-    .boolean-checkbox {
+    .radio-button-checkbox {
         position: absolute;
-        opacity: 0;
+        opacity: var(--odd-spacing-xxs);
         cursor: pointer;
-        height: 0;
-        width: 0;
+        height: var(--odd-spacing-xxs);
+        width: var(--odd-spacing-xxs);
     }
 
-    .boolean-filter-label {
+    .radio-button-filter-label {
         display: flex;
         flex-direction: column;
         padding: var(--spacing-m);
-        border: 1px solid var(--gray-a5);
-        border-radius: var(--border-radius-md);
         text-align: center;
 
-        .boolean-title {
+        .radio-button-title {
             font-size: var(--sm-font-size);
             font-weight: var(--medium-font-weight);
-            margin: 0;
+            margin: var(--odd-spacing-xxs);
         }
 
-        .boolean-description {
+        .radio-button-description {
             color: var(--dark-gray);
             font-size: var(--xs-font-size);
         }

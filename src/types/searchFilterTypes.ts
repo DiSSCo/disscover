@@ -6,4 +6,5 @@ export type FilterKey = (typeof ALLOWED_FILTER_KEYS)[number];
 export interface SearchFilter {
         key: FilterKey,
         title: string,
+        simpleFilter?: boolean,
 }

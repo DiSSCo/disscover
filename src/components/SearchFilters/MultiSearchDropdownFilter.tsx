@@ -22,9 +22,10 @@ import './MultiSearchDropdownFilter.scss';
 /* Props */
 type MultiSearchDropdownFilterProps = {
     filter: { key: FilterKey; title: string };
+    simpleFilter: boolean | undefined
 };
 
-export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterProps) => {
+export const MultiSearchDropdownFilter = ({ filter, simpleFilter }: MultiSearchDropdownFilterProps) => {
     /* Base variables */
     const [searchValue, setSearchValue] = useState('');
     
@@ -96,7 +97,7 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
                 <div className="dropdown-header">
                     <p className="dropdown-title">{filter.title}</p>
                     <div className="dropdown-option-buttons">
-                    {searchValue.trim() && Object.keys(currentOptions ?? {}).length > 0 && (
+                    {!simpleFilter && searchValue.trim() && Object.keys(currentOptions ?? {}).length > 0 && (
                         <Button variant="ghost" onClick={selectAllFilterOptions}>
                             Select all
                         </Button>
@@ -109,7 +110,9 @@ export const MultiSearchDropdownFilter = ({ filter }: MultiSearchDropdownFilterP
                     </div>
                 </div>
 
-                <SearchInputBar value={searchValue} setInputValue={setSearchValue} />
+                { !simpleFilter &&
+                    <SearchInputBar value={searchValue} setInputValue={setSearchValue} />
+                }
 
                 <div className="dropdown-content">
                     {options.map(({ value, count }) => {

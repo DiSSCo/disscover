@@ -15,7 +15,15 @@ const W3C_MEDIA_FRAGS_URL = 'http://www.w3.org/TR/media-frags/';
 
 /* Search filter consts */
 /* The allowed search filter keys for security */
-const ALLOWED_FILTER_KEYS = ['q', 'country', 'typeStatus', 'organisationName', 'sourceSystemName', 'license'] as const;
+const ALLOWED_FILTER_KEYS = [
+    'q',
+    'country',
+    'typeStatus',
+    'organisationName',
+    'sourceSystemName',
+    'license',
+    'topicDiscipline'
+] as const;
 
 export {
     LONG_STALE_TIME,

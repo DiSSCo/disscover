@@ -42,6 +42,7 @@ export const SearchHeader = () => {
                         <MultiSearchDropdownFilter
                             key={filter.key}
                             filter={{key: filter.key, title: filter.title}}
+                            simpleFilter={filter.simpleFilter}
                         ></MultiSearchDropdownFilter>
                     )
                 })}

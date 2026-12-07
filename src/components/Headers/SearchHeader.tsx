@@ -31,9 +31,7 @@ export const SearchHeader = () => {
                         key={filter.key}
                         filter={{key: filter.key, title: filter.title}}
                         options={filter.options}
-                    >
-
-                    </BooleanSearchFilter>
+                    ></BooleanSearchFilter>
                 )
             } else {
                 return (
@@ -61,6 +59,7 @@ export const SearchHeader = () => {
                 </div>
             </div>
             <div className="search-header-bottom-btns">
+                {/* Render all search filters based on the function and the SearchFilters.ts file */}
                 {renderSearchFilters()}
 
                 {/* Clear all active filters */}

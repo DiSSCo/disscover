@@ -76,9 +76,7 @@ const AboutView = ({data, onUpdate, wasValidated}: AboutViewProps) => {
                         inputId={option.option}
                         name={option.option}
                         active={true}
-                        
-                    >
-                    </CustomRadioButton>
+                    ></CustomRadioButton>
                 )
             })}
 

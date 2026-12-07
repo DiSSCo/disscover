@@ -65,8 +65,7 @@ export const BooleanSearchFilter = ({ filter, options }: BooleanSearchFilterProp
                                 name={filter.key}
                                 inputId={inputId}
                                 active={selectedValues.includes(option.value)}
-                            >
-                            </CustomRadioButton>
+                            ></CustomRadioButton>
                         );
                     })}
                 </div>

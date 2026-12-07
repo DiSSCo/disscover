@@ -30,6 +30,7 @@ export const SearchHeader = () => {
                     <BooleanSearchFilter
                         key={filter.key}
                         filter={{key: filter.key, title: filter.title}}
+                        options={filter.options}
                     >
 
                     </BooleanSearchFilter>

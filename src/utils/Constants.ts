@@ -23,7 +23,8 @@ const ALLOWED_FILTER_KEYS = [
     'sourceSystemName',
     'license',
     'topicDiscipline',
-    'hasMedia'
+    'hasMedia',
+    'livingOrPreserved'
 ] as const;
 
 export {

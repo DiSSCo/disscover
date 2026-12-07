@@ -1,0 +1,44 @@
+.boolean-item {
+    display: block;
+    position: relative;
+    &:not(:last-child) {
+        margin-block-end: 12px;
+    }
+    &.active {
+        border: 2px solid var(--indigo-9);
+        border-radius: var(--border-radius-md);
+    }
+    &:hover {
+        border: 2px solid var(--indigo-9);
+        border-radius: var(--border-radius-md);
+        cursor: pointer;
+    }
+
+    .boolean-checkbox {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+    }
+
+    .boolean-filter-label {
+        display: flex;
+        flex-direction: column;
+        padding: var(--spacing-m);
+        border: 1px solid var(--gray-a5);
+        border-radius: var(--border-radius-md);
+        text-align: center;
+
+        .boolean-title {
+            font-size: var(--sm-font-size);
+            font-weight: var(--medium-font-weight);
+            margin: 0;
+        }
+
+        .boolean-description {
+            color: var(--dark-gray);
+            font-size: var(--xs-font-size);
+        }
+    }
+}

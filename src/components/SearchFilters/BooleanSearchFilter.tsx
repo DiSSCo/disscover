@@ -3,27 +3,25 @@ import { ChevronDownIcon, Cross1Icon } from '@radix-ui/react-icons';
 import { Button, Popover } from '@radix-ui/themes';
 
 /* Import hooks */
-import {
-    useDigitalSpecimenAggregations,
-} from 'hooks/useDigitalSpecimen';
 import { useSearchFilters } from 'hooks/useSearchFilters';
 
 /* Import types */
 import { FilterKey } from 'types/searchFilterTypes';
 
 /* Import styling */
-import './MultiSearchDropdownFilter.scss';
+import './BooleanSearchFilter.scss';
 
 /* Props */
 type BooleanSearchFilterProps = {
     filter: { key: FilterKey; title: string };
+    options?: { option: string, description: string, value: string}[]
 };
 
-export const BooleanSearchFilter = ({ filter }: BooleanSearchFilterProps) => {
+export const BooleanSearchFilter = ({ filter, options }: BooleanSearchFilterProps) => {
     /* Hooks */
-    const { searchFilters, searchString, toggleMultiFilter, removeFilter, clearAllFilters } = useSearchFilters();
-    const { data: aggregations } = useDigitalSpecimenAggregations({ activeFilter: filter.key, searchString });
+    const { searchFilters, setSingleFilter, removeFilter, clearAllFilters } = useSearchFilters();
 
+    /* Base variables */
     const selectedValues = searchFilters[filter.key] ?? []; /* Contains the selectedValues at any point */
     const selectedCount = selectedValues.length;
 
@@ -57,23 +55,23 @@ export const BooleanSearchFilter = ({ filter }: BooleanSearchFilterProps) => {
                 </div>
 
                 <div className="dropdown-content">
-                    {Object.entries(aggregations?.data?.attributes[filter.key]).map(({ value, count }) => {
-                        console.log(value, count);
-                        const inputId = `${filter.key}-${value}`;
+                    {options?.map((option) => {
+                        const inputId = `${filter.key}-${option.value}`;
 
                         return (
-                            <div className="dropdown-item" key={value}>
+                            <div className={"boolean-item" + ' ' + (selectedValues.includes(option.value) ? 'active' : '')} key={inputId}>
                                 <input
-                                    type="checkbox"
+                                    type="radio"
+                                    name={filter.key}
                                     id={inputId}
-                                    checked={selectedValues.includes(value)}
-                                    onChange={() => toggleMultiFilter(filter.key, value)}
+                                    checked={selectedValues.includes(option.value)}
+                                    onChange={() => setSingleFilter(filter.key, option.value)}
+                                    className="boolean-checkbox"
+                                    value={option.value}
                                 />
-                                <label htmlFor={inputId} className="dropdown-filter-label">
-                                    <span className="dropdown-filter-key">{value}</span>
-                                    {count !== undefined && (
-                                        <span className="dropdown-filter-value">{count}</span>
-                                    )}
+                                <label htmlFor={inputId} className="boolean-filter-label">
+                                    <span className="boolean-title">{option.option}</span>
+                                    <span className="boolean-description">{option.description}</span>
                                 </label>
                             </div>
                         );

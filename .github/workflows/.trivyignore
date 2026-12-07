@@ -1,4 +1,20 @@
 # NPM dependencies we cannot fix
+# js-yaml is a dependency of dependency and used by more dependencies, thus cannot be updated by us Dec-7-2026
+CVE-2026-59869
+CVE-2026-84375
+GHSA-5p4m-2wfm-xmqj
+
+# lodash-es is a dependency of dependency and used by more dependencies, thus cannot be updated by us Dec-7-2026
+CVE-2026-4800
+
+# picomatch is a dependency of dependency and used by more dependencies, thus cannot be updated by us Dec-7-2026
+CVE-2026-33671
+
+# source-map-js is a dependency of dependency and used by more dependencies, thus cannot be updated by us Dec-7-2026
+CVE-2026-93749
+
+# underscore is a dependency of dependency and used by more dependencies, thus cannot be updated by us Dec-7-2026
+CVE-2026-27601
 
 # Vulnerabilities in Image
 # busybox & busybox-binsh are dependencies in the image and cannot be updated by us Dec-7-2026

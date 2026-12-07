@@ -1,49 +1,24 @@
 # NPM dependencies we cannot fix
-# immutable is a fixed dependency of sass and upgrading to sass does not fix this issue Jul-22-2026
-CVE-2026-29063
-CVE-2026-59879
-CVE-2026-59880
-
-# jsonpath, no fixed dependency version, needs to be replaced Jun-12-2026
-CVE-2026-1615
-
-# lodash-es is pinned as a dependency on a vulnerable version in formik and cannot be upgraded by us Jun-12-2026
-CVE-2026-4800
-
-# Picomatch vulnerability in dependency version of vite and vitest but due to peer dependencies cannot be upgraded right now Jun-12-2026
-CVE-2026-33671
-
-# underscore is a fixed dependency of jsonpath and cannot be upgraded by us Jun-12-2026
-CVE-2026-27601
-
-# form-data is a dependency of two other packages and it cannot be automatically updated Jun-18-2026
-CVE-2026-12143
-
-# js-yaml is a dependency of json-schema-to-typescript and cannot be updated Aug-19-2026
-CVE-2026-59869
-GHSA-5p4m-2wfm-xmqj
-CVE-2026-84375
-
-# React-router-dom needs to be upgraded from 7 to 8 Jul-28-2926
-GHSA-qwww-vcr4-c8h2
-
-# nanoid is a dependency of annotorious and we are not touching that until the redesign of annotation flow Aug-19-2026
-CVE-2026-67213
-CVE-2026-67214
-CVE-2026-73086
-
-# braces is a dependency of another dependency and cannot be upgraded by us Okt-05-2026
-CVE-2026-93687
-
-# follow-redirects is a dependency of another dependency and cannot be upgraded by us Nov-02-2026
-CVE-2026-111755
-CVE-2026-111756
-CVE-2026-116689
-
-# picomatch is a dependency of another dependency and cannot be upgraded by us Nov-18-2026
-CVE-2026-112366
-
-# source-map-js is a dependency
-CVE-2026-93749
 
 # Vulnerabilities in Image
+# busybox & busybox-binsh are dependencies in the image and cannot be updated by us Dec-7-2026
+CVE-2026-140044
+
+# libcrypto3 is a dependency in the image and cannot be updated by us Dec-7-2026
+CVE-2026-107494
+CVE-2026-124709
+
+# libssl3 is a dependency in the image and cannot be updated by us Dec-7-2026
+CVE-2026-107494
+CVE-2026-124709
+
+# libxml2 is a dependency in the image and cannot be updated by us Dec-7-2026
+CVE-2026-11979
+CVE-2026-86138
+CVE-2026-86139
+CVE-2026-86140
+CVE-2026-86142
+CVE-2026-86143
+
+# ssl_client is a dependency in the image and cannot be updated by us Dec-7-2026
+CVE-2026-140044

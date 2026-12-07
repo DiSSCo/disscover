@@ -22,7 +22,8 @@ const ALLOWED_FILTER_KEYS = [
     'organisationName',
     'sourceSystemName',
     'license',
-    'topicDiscipline'
+    'topicDiscipline',
+    'hasMedia'
 ] as const;
 
 export {

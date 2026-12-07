@@ -13,6 +13,7 @@ import "./SearchHeader.scss";
 /* Import utils */
 import { SearchFilters } from "utils/SearchFilters";
 import { useSearchFilters } from "hooks/useSearchFilters";
+import { BooleanSearchFilter } from "components/SearchFilters/BooleanSearchFilter";
 
 export const SearchHeader = () => {
     /* Hooks */
@@ -21,6 +22,29 @@ export const SearchHeader = () => {
 
     /* Base variables */
     const currentUrl = `${globalThis.location.origin}${location.pathname}${location.search}`;
+
+    const renderSearchFilters = () => {
+        return SearchFilters.map((filter) => {
+            if (filter.searchFilter === 'Boolean') {
+                return (
+                    <BooleanSearchFilter
+                        key={filter.key}
+                        filter={{key: filter.key, title: filter.title}}
+                    >
+
+                    </BooleanSearchFilter>
+                )
+            } else {
+                return (
+                    <MultiSearchDropdownFilter
+                        key={filter.key}
+                        filter={{key: filter.key, title: filter.title}}
+                        simpleFilter={filter.simpleFilter}
+                    ></MultiSearchDropdownFilter>
+                )
+            }
+        })
+    }
 
     return (
         <header>
@@ -36,16 +60,8 @@ export const SearchHeader = () => {
                 </div>
             </div>
             <div className="search-header-bottom-btns">
-                {/* Search Filters */}
-                { SearchFilters.map((filter) => {
-                    return (
-                        <MultiSearchDropdownFilter
-                            key={filter.key}
-                            filter={{key: filter.key, title: filter.title}}
-                            simpleFilter={filter.simpleFilter}
-                        ></MultiSearchDropdownFilter>
-                    )
-                })}
+                {renderSearchFilters()}
+
                 {/* Clear all active filters */}
                 { Object.entries(searchFilters).length > 0 &&
                     <Button variant="ghost" onClick={clearAllFilters} className="clear-all-filters-btn">Clear all</Button>

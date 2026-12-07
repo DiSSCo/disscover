@@ -7,4 +7,5 @@ export interface SearchFilter {
         key: FilterKey,
         title: string,
         simpleFilter?: boolean,
+        searchFilter?: 'Boolean' | 'MultiSearch'
 }

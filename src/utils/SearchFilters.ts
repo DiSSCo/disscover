@@ -18,5 +18,8 @@ export const SearchFilters: SearchFilter[] = [
     },
     {
         key: 'topicDiscipline', title: 'Topic Discipline', simpleFilter: true
+    },
+    {
+        key: 'hasMedia', title: 'Media', searchFilter: 'Boolean'
     }
 ]

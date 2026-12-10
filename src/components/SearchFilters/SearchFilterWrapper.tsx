@@ -1,5 +1,5 @@
 /* Import dependencies */
-import { useState, useRef } from 'react';
+import { useRef } from 'react';
 
 /* Import components */
 import { ChevronDownIcon, Cross1Icon } from '@radix-ui/react-icons';
@@ -21,20 +21,18 @@ import './MultiSearchDropdownFilter.scss';
 /* Props */
 type SearchFilterWrapper = {
     filter: { key: FilterKey; title: string };
-    simpleFilter: boolean | undefined,
-    children: any
+    simpleFilter?: boolean,
+    children: JSX.Element,
+    searchValue?: string
 };
 
-export const SearchFilterWrapper = ({ filter, simpleFilter, children }: SearchFilterWrapper) => {
-    /* Base variables */
-    const [searchValue, setSearchValue] = useState('');
-    
+export const SearchFilterWrapper = ({ filter, simpleFilter, children, searchValue }: SearchFilterWrapper) => {    
     /* Hooks */
     const { searchFilters, searchString, addMultiFilters, removeFilter, clearAllFilters } = useSearchFilters();
     const { data: aggregations } = useDigitalSpecimenAggregations({ activeFilter: filter.key, searchString });
     const { data: searchTermAggregations } = useDigitalSpecimenSearchTermAggregations({
         searchFilterName: filter.key,
-        value: searchValue,
+        value: searchValue || '',
     });
 
     const selectedValues = searchFilters[filter.key] ?? []; /* Contains the selectedValues at any point */
@@ -43,7 +41,7 @@ export const SearchFilterWrapper = ({ filter, simpleFilter, children }: SearchFi
 
     /* Pick search results when typing, otherwise fall back to default aggregations */
     const currentOptions = (
-        searchValue.trim()
+        searchValue
             ? searchTermAggregations?.data?.attributes?.[filter.key]
             : aggregations?.data?.attributes?.[filter.key]
     ) as Record<string, number> | undefined;
@@ -78,7 +76,7 @@ export const SearchFilterWrapper = ({ filter, simpleFilter, children }: SearchFi
                 <div className="dropdown-header">
                     <p className="dropdown-title">{filter.title}</p>
                     <div className="dropdown-option-buttons">
-                    {!simpleFilter && searchValue.trim() && Object.keys(currentOptions ?? {}).length > 0 && (
+                    {!simpleFilter && searchValue && Object.keys(currentOptions ?? {}).length > 0 && (
                         <Button variant="ghost" onClick={selectAllFilterOptions}>
                             Select all
                         </Button>

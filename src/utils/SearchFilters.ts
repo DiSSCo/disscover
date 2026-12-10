@@ -2,19 +2,19 @@ import { SearchFilter } from "types/searchFilterTypes";
 
 export const SearchFilters: SearchFilter[] = [
     {
-        key: 'country', title: 'Country'
+        key: 'country', title: 'Country', simpleFilter: false
     },
     {
-        key: 'typeStatus', title: 'Type status'
+        key: 'typeStatus', title: 'Type status', simpleFilter: false
     },
     {
-        key: 'organisationName', title: 'Organisation'
+        key: 'organisationName', title: 'Organisation', simpleFilter: false
     },
     {
-        key: 'sourceSystemName', title: 'Source System'
+        key: 'sourceSystemName', title: 'Source System', simpleFilter: false
     },
     {
-        key: 'license', title: 'License'
+        key: 'license', title: 'License', simpleFilter: false
     },
     {
         key: 'topicDiscipline', title: 'Topic Discipline', simpleFilter: true
@@ -31,7 +31,7 @@ export const SearchFilters: SearchFilter[] = [
                 description: 'Selects all specimens that have no media assigned to them',
                 value: "false"
             }
-        ]
+        ], simpleFilter: false
     },
     {
         key: 'livingOrPreserved', title: 'Living or Preserved', searchFilter: 'Boolean', options: [
@@ -45,6 +45,6 @@ export const SearchFilters: SearchFilter[] = [
                 description: 'Selectes all specimens that are preserved',
                 value: "Preserved"
             }
-        ]
+        ], simpleFilter: false
     }
 ]

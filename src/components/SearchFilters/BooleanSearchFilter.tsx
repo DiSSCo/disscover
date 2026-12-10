@@ -1,7 +1,6 @@
 /* Import components */
-import { ChevronDownIcon, Cross1Icon } from '@radix-ui/react-icons';
-import { Button, Popover } from '@radix-ui/themes';
 import { CustomRadioButton } from 'components/CustomComponents/CustomRadioButton/CustomRadioButton';
+import { SearchFilterWrapper } from './SearchFilterWrapper';
 
 /* Import hooks */
 import { useSearchFilters } from 'hooks/useSearchFilters';
@@ -17,40 +16,15 @@ type BooleanSearchFilterProps = {
 
 export const BooleanSearchFilter = ({ filter, options }: BooleanSearchFilterProps) => {
     /* Hooks */
-    const { searchFilters, setSingleFilter, removeFilter, clearAllFilters } = useSearchFilters();
+    const { searchFilters, setSingleFilter } = useSearchFilters();
 
     /* Base variables */
     const selectedValues = searchFilters[filter.key] ?? []; /* Contains the selectedValues at any point */
-    const selectedCount = selectedValues.length;
 
     return (
-        <Popover.Root>
-            <Popover.Trigger>
-                <Button variant={selectedCount === 0 ? 'outline' : 'solid'} className="search-filter-btn">
-                    {filter.title}
-                    {selectedCount > 0 && ` (${selectedCount})`}
-                    <ChevronDownIcon />
-                </Button>
-            </Popover.Trigger>
-
-            {selectedCount > 0 && (
-                <Button onClick={() => removeFilter(filter.key)} variant="soft">
-                    <Cross1Icon />
-                </Button>
-            )}
-
-            <Popover.Content>
-                <div className="dropdown-header">
-                    <p className="dropdown-title">{filter.title}</p>
-                    <div className="dropdown-option-buttons">
-
-                    {selectedCount > 0 && (
-                        <Button variant="ghost" onClick={clearAllFilters}>
-                            Clear
-                        </Button>
-                    )}
-                    </div>
-                </div>
+       <SearchFilterWrapper
+            filter={filter}
+        >
 
                 <div className="dropdown-content">
                     {options?.map((option) => {
@@ -69,7 +43,6 @@ export const BooleanSearchFilter = ({ filter, options }: BooleanSearchFilterProp
                         );
                     })}
                 </div>
-            </Popover.Content>
-        </Popover.Root>
+        </SearchFilterWrapper>
     );
 };

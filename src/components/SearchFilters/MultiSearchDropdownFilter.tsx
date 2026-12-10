@@ -73,34 +73,38 @@ export const MultiSearchDropdownFilter = ({ filter, simpleFilter }: MultiSearchD
     return (
         <SearchFilterWrapper
             filter={filter}
-            simpleFilter
+            simpleFilter={simpleFilter}
+            searchValue={searchValue}
         >
-            { !simpleFilter &&
-                <SearchInputBar value={searchValue} setInputValue={setSearchValue} />
-            }
+            <>
+                { !simpleFilter &&
+                    <SearchInputBar value={searchValue} setInputValue={setSearchValue} />
+                }
 
-            <div className="dropdown-content">
-                {options.map(({ value, count }) => {
-                    const inputId = `${filter.key}-${value}`;
+                <div className="dropdown-content">
+                    {options.map(({ value, count }) => {
+                        const inputId = `${filter.key}-${value}`;
 
-                    return (
-                        <div className="dropdown-item" key={value}>
-                            <input
-                                type="checkbox"
-                                id={inputId}
-                                checked={selectedValues.includes(value)}
-                                onChange={() => toggleMultiFilter(filter.key, value)}
-                            />
-                            <label htmlFor={inputId} className="dropdown-filter-label">
-                                <span className="dropdown-filter-key">{value}</span>
-                                {count !== undefined && (
-                                    <span className="dropdown-filter-value">{count}</span>
-                                )}
-                            </label>
-                        </div>
-                    );
-                })}
-            </div>
+                        return (
+                            <div className="dropdown-item" key={value}>
+                                <input
+                                    type="checkbox"
+                                    id={inputId}
+                                    checked={selectedValues.includes(value)}
+                                    onChange={() => toggleMultiFilter(filter.key, value)}
+                                />
+                                <label htmlFor={inputId} className="dropdown-filter-label">
+                                    <span className="dropdown-filter-key">{value}</span>
+                                    {count !== undefined && (
+                                        <span className="dropdown-filter-value">{count}</span>
+                                    )}
+                                </label>
+                            </div>
+                        );
+                    })}
+                </div>
+            </>
+            
         </SearchFilterWrapper>
     );
 };

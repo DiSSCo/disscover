@@ -1,0 +1,46 @@
+.radio-button-item {
+    display: block;
+    position: relative;
+    border: var(--odd-spacing-xs) solid var(--gray-a5);
+    border-radius: var(--border-radius-md);
+    max-width: var(--medium-card-width);
+
+    &:not(:last-child) {
+        margin-block-end: var(--spacing-sm);
+    }
+    &.active {
+        border: var(--spacing-xxs) solid var(--indigo-9);
+        border-radius: var(--border-radius-md);
+    }
+    &:hover {
+        border: var(--spacing-xxs) solid var(--indigo-9);
+        border-radius: var(--border-radius-md);
+        cursor: pointer;
+    }
+
+    .radio-button-checkbox {
+        position: absolute;
+        opacity: var(--odd-spacing-xxs);
+        cursor: pointer;
+        height: var(--odd-spacing-xxs);
+        width: var(--odd-spacing-xxs);
+    }
+
+    .radio-button-filter-label {
+        display: flex;
+        flex-direction: column;
+        padding: var(--spacing-m);
+        text-align: center;
+
+        .radio-button-title {
+            font-size: var(--sm-font-size);
+            font-weight: var(--medium-font-weight);
+            margin: var(--odd-spacing-xxs);
+        }
+
+        .radio-button-description {
+            color: var(--dark-gray);
+            font-size: var(--xs-font-size);
+        }
+    }
+}

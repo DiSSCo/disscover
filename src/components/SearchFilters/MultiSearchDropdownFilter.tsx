@@ -2,8 +2,6 @@
 import { useState, useMemo, useRef } from 'react';
 
 /* Import components */
-import { ChevronDownIcon, Cross1Icon } from '@radix-ui/react-icons';
-import { Button, Popover } from '@radix-ui/themes';
 import { SearchInputBar } from './SearchInputBar';
 
 /* Import hooks */
@@ -18,6 +16,7 @@ import { FilterKey } from 'types/searchFilterTypes';
 
 /* Import styling */
 import './MultiSearchDropdownFilter.scss';
+import { SearchFilterWrapper } from './SearchFilterWrapper';
 
 /* Props */
 type MultiSearchDropdownFilterProps = {
@@ -30,7 +29,7 @@ export const MultiSearchDropdownFilter = ({ filter, simpleFilter }: MultiSearchD
     const [searchValue, setSearchValue] = useState('');
     
     /* Hooks */
-    const { searchFilters, searchString, toggleMultiFilter, addMultiFilters, removeFilter, clearAllFilters } = useSearchFilters();
+    const { searchFilters, searchString, toggleMultiFilter } = useSearchFilters();
     const { data: aggregations } = useDigitalSpecimenAggregations({ activeFilter: filter.key, searchString });
     const { data: searchTermAggregations } = useDigitalSpecimenSearchTermAggregations({
         searchFilterName: filter.key,
@@ -38,7 +37,6 @@ export const MultiSearchDropdownFilter = ({ filter, simpleFilter }: MultiSearchD
     });
 
     const selectedValues = searchFilters[filter.key] ?? []; /* Contains the selectedValues at any point */
-    const selectedCount = selectedValues.length;
     const aggregationsCache = useRef<Record<string, number>>({}); /* Contains the selected aggregations including numbers */
 
     /* Pick search results when typing, otherwise fall back to default aggregations */
@@ -72,44 +70,13 @@ export const MultiSearchDropdownFilter = ({ filter, simpleFilter }: MultiSearchD
         return [...checked, ...unchecked];
     }, [currentOptions, selectedValues]);
 
-    /* Select all found filter options at once, i.e. BE would add every filter option starting with BE that is found */
-    const selectAllFilterOptions = () => {
-        addMultiFilters(filter.key, Object.keys(currentOptions ?? {}));
-    };
-
     return (
-        <Popover.Root>
-            <Popover.Trigger>
-                <Button variant={selectedCount === 0 ? 'outline' : 'solid'} className="search-filter-btn">
-                    {filter.title}
-                    {selectedCount > 0 && ` (${selectedCount})`}
-                    <ChevronDownIcon />
-                </Button>
-            </Popover.Trigger>
-
-            {selectedCount > 0 && (
-                <Button onClick={() => removeFilter(filter.key)} variant="soft">
-                    <Cross1Icon />
-                </Button>
-            )}
-
-            <Popover.Content>
-                <div className="dropdown-header">
-                    <p className="dropdown-title">{filter.title}</p>
-                    <div className="dropdown-option-buttons">
-                    {!simpleFilter && searchValue.trim() && Object.keys(currentOptions ?? {}).length > 0 && (
-                        <Button variant="ghost" onClick={selectAllFilterOptions}>
-                            Select all
-                        </Button>
-                    )}
-                    {selectedCount > 0 && (
-                        <Button variant="ghost" onClick={clearAllFilters}>
-                            Clear
-                        </Button>
-                    )}
-                    </div>
-                </div>
-
+        <SearchFilterWrapper
+            filter={filter}
+            simpleFilter={simpleFilter}
+            searchValue={searchValue}
+        >
+            <>
                 { !simpleFilter &&
                     <SearchInputBar value={searchValue} setInputValue={setSearchValue} />
                 }
@@ -136,7 +103,8 @@ export const MultiSearchDropdownFilter = ({ filter, simpleFilter }: MultiSearchD
                         );
                     })}
                 </div>
-            </Popover.Content>
-        </Popover.Root>
+            </>
+            
+        </SearchFilterWrapper>
     );
 };

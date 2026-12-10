@@ -95,17 +95,22 @@ export const useSearchFilters = () => {
         });
     };
 
-    /* Remove a specific filter value or an entire filter key (for filter checkboxes) */
-    const removeFilter = (key: FilterKey, value?: string) => {
-        const nextParams = new URLSearchParams(searchParams);
-
-        if (value !== undefined) {
-            nextParams.delete(key, value);
-        } else {
-            nextParams.delete(key);
-        }
-
-        setSearchParams(nextParams);
+    /* Remove a specific filter value or an entire filter key (for filter checkboxes), also accepts multiple keys */
+    const removeFilter = (keys: FilterKey | FilterKey[], value?: string) => {
+        setSearchParams((prevParams) => {
+            const nextParams = new URLSearchParams(prevParams);
+            const keyList = Array.isArray(keys) ? keys : [keys];
+    
+            keyList.forEach((key) => {
+                if (value !== undefined) {
+                    nextParams.delete(key, value);
+                } else {
+                    nextParams.delete(key);
+                }
+            });
+    
+            return nextParams;
+        });
     };
 
     /* Clear all search filters, but not any other params that might be */

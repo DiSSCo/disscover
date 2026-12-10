@@ -29,7 +29,7 @@ export const MultiSearchDropdownFilter = ({ filter, simpleFilter }: MultiSearchD
     const [searchValue, setSearchValue] = useState('');
     
     /* Hooks */
-    const { searchFilters, searchString, toggleMultiFilter } = useSearchFilters();
+    const { searchFilters, searchString, toggleMultiFilter, addMultiFilters } = useSearchFilters();
     const { data: aggregations } = useDigitalSpecimenAggregations({ activeFilter: filter.key, searchString });
     const { data: searchTermAggregations } = useDigitalSpecimenSearchTermAggregations({
         searchFilterName: filter.key,
@@ -70,11 +70,14 @@ export const MultiSearchDropdownFilter = ({ filter, simpleFilter }: MultiSearchD
         return [...checked, ...unchecked];
     }, [currentOptions, selectedValues]);
 
+    /* Check if the select all functionality should be active */
+    const canSelectAll = !simpleFilter && Boolean(searchValue.trim()) && Object.keys(currentOptions ?? {}).length > 0;
+
     return (
         <SearchFilterWrapper
-            filter={filter}
-            simpleFilter={simpleFilter}
-            searchValue={searchValue}
+            title={filter.title}
+            filterKey={filter.key}
+            onSelectAll={canSelectAll ? () => addMultiFilters(filter.key, Object.keys(currentOptions ?? {})) : undefined}
         >
             <>
                 { !simpleFilter &&

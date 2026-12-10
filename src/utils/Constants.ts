@@ -24,7 +24,19 @@ const ALLOWED_FILTER_KEYS = [
     'license',
     'topicDiscipline',
     'hasMedia',
-    'livingOrPreserved'
+    'livingOrPreserved',
+    'hasClass',
+    'hasPhylum',
+    'hasFamily',
+    'hasGenus',
+    'hasSpecies',
+    'hasKingdom',
+    'hasOrder',
+    'hasCountry',
+    'hasLocality',
+    'hasLongitude',
+    'hasLatitude',
+    'missingData'
 ] as const;
 
 export {

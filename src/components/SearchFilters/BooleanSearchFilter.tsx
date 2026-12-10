@@ -22,10 +22,10 @@ export const BooleanSearchFilter = ({ filter, options }: BooleanSearchFilterProp
     const selectedValues = searchFilters[filter.key] ?? []; /* Contains the selectedValues at any point */
 
     return (
-       <SearchFilterWrapper
-            filter={filter}
+        <SearchFilterWrapper
+            filterKey={filter.key}
+            title={filter.title}
         >
-
                 <div className="dropdown-content">
                     {options?.map((option) => {
                         const inputId = `${filter.key}-${option.value}`;

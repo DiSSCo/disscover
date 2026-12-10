@@ -3,17 +3,18 @@ import { Share2Icon } from "@radix-ui/react-icons"
 import { Button } from "@radix-ui/themes";
 import { TextSearchFilter } from "components/SearchFilters/TextSearchFilter";
 import { MultiSearchDropdownFilter } from "components/SearchFilters/MultiSearchDropdownFilter";
+import { BooleanSearchFilter } from "components/SearchFilters/BooleanSearchFilter";
+import { DataIssueSearchFilter } from "components/SearchFilters/DataIssueSearchFilter";
 
 /* Import hooks */
 import { useClipboard } from "hooks/useClipboard";
+import { useSearchFilters } from "hooks/useSearchFilters";
 
 /* Import styling */
 import "./SearchHeader.scss";
 
 /* Import utils */
 import { SearchFilters } from "utils/SearchFilters";
-import { useSearchFilters } from "hooks/useSearchFilters";
-import { BooleanSearchFilter } from "components/SearchFilters/BooleanSearchFilter";
 
 export const SearchHeader = () => {
     /* Hooks */
@@ -32,6 +33,12 @@ export const SearchHeader = () => {
                         filter={{key: filter.key, title: filter.title}}
                         options={filter.options}
                     ></BooleanSearchFilter>
+                )
+            } else if (filter.searchFilter === 'Static') {
+                return (
+                    <DataIssueSearchFilter
+                        key={filter.key}
+                    ></DataIssueSearchFilter>
                 )
             } else {
                 return (

@@ -1,15 +1,11 @@
 /* Import dependencies */
-import { useRef } from 'react';
+import { ReactNode } from 'react';
 
 /* Import components */
 import { ChevronDownIcon, Cross1Icon } from '@radix-ui/react-icons';
 import { Button, Popover } from '@radix-ui/themes';
 
 /* Import hooks */
-import {
-    useDigitalSpecimenAggregations,
-    useDigitalSpecimenSearchTermAggregations,
-} from 'hooks/useDigitalSpecimen';
 import { useSearchFilters } from 'hooks/useSearchFilters';
 
 /* Import types */
@@ -18,79 +14,64 @@ import { FilterKey } from 'types/searchFilterTypes';
 /* Import styling */
 import './MultiSearchDropdownFilter.scss';
 
-/* Props */
-type SearchFilterWrapper = {
-    filter: { key: FilterKey; title: string };
-    simpleFilter?: boolean,
-    children: JSX.Element,
-    searchValue?: string
+type SearchFilterWrapperProps = {
+    title: string;
+    filterKey?: FilterKey;
+    selectedCount?: number;
+    onSelectAll?: () => void;
+    onRemove?: () => void;
+    children: ReactNode;
 };
 
-export const SearchFilterWrapper = ({ filter, simpleFilter, children, searchValue }: SearchFilterWrapper) => {    
+export const SearchFilterWrapper = ({
+    title,
+    filterKey,
+    selectedCount: countOverride,
+    onSelectAll,
+    onRemove,
+    children,
+}: SearchFilterWrapperProps) => {
     /* Hooks */
-    const { searchFilters, searchString, addMultiFilters, removeFilter, clearAllFilters } = useSearchFilters();
-    const { data: aggregations } = useDigitalSpecimenAggregations({ activeFilter: filter.key, searchString });
-    const { data: searchTermAggregations } = useDigitalSpecimenSearchTermAggregations({
-        searchFilterName: filter.key,
-        value: searchValue || '',
-    });
+    const { searchFilters, removeFilter, clearAllFilters } = useSearchFilters();
 
-    const selectedValues = searchFilters[filter.key] ?? []; /* Contains the selectedValues at any point */
-    const selectedCount = selectedValues.length;
-    const aggregationsCache = useRef<Record<string, number>>({}); /* Contains the selected aggregations including numbers */
-
-    /* Pick search results when typing, otherwise fall back to default aggregations */
-    const currentOptions = (
-        searchValue
-            ? searchTermAggregations?.data?.attributes?.[filter.key]
-            : aggregations?.data?.attributes?.[filter.key]
-    ) as Record<string, number> | undefined;
-
-    /* Update cache to keep track of previously selected items and to not lose them in new response */
-    if (currentOptions) {
-        Object.assign(aggregationsCache.current, currentOptions);
-    }
-
-    /* Select all found filter options at once, i.e. BE would add every filter option starting with BE that is found */
-    const selectAllFilterOptions = () => {
-        addMultiFilters(filter.key, Object.keys(currentOptions ?? {}));
-    };
+    /* Base variables */
+    const selectedCount = countOverride ?? (filterKey ? (searchFilters[filterKey]?.length ?? 0) : 0);
+    const handleRemove = onRemove ?? (filterKey ? () => removeFilter(filterKey) : undefined);
 
     return (
         <Popover.Root>
             <Popover.Trigger>
                 <Button variant={selectedCount === 0 ? 'outline' : 'solid'} className="search-filter-btn">
-                    {filter.title}
+                    {title}
                     {selectedCount > 0 && ` (${selectedCount})`}
                     <ChevronDownIcon />
                 </Button>
             </Popover.Trigger>
 
-            {selectedCount > 0 && (
-                <Button onClick={() => removeFilter(filter.key)} variant="soft">
+            {selectedCount > 0 && handleRemove && (
+                <Button onClick={handleRemove} variant="soft">
                     <Cross1Icon />
                 </Button>
             )}
 
             <Popover.Content>
                 <div className="dropdown-header">
-                    <p className="dropdown-title">{filter.title}</p>
+                    <p className="dropdown-title">{title}</p>
                     <div className="dropdown-option-buttons">
-                    {!simpleFilter && searchValue && Object.keys(currentOptions ?? {}).length > 0 && (
-                        <Button variant="ghost" onClick={selectAllFilterOptions}>
-                            Select all
-                        </Button>
-                    )}
-                    {selectedCount > 0 && (
-                        <Button variant="ghost" onClick={clearAllFilters}>
-                            Clear
-                        </Button>
-                    )}
+                        {onSelectAll && (
+                            <Button variant="ghost" onClick={onSelectAll}>
+                                Select all
+                            </Button>
+                        )}
+                        {selectedCount > 0 && (
+                            <Button variant="ghost" onClick={clearAllFilters}>
+                                Clear
+                            </Button>
+                        )}
                     </div>
                 </div>
 
-                {/* Search filter content */}
-                { children }
+                {children}
             </Popover.Content>
         </Popover.Root>
     );

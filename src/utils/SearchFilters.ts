@@ -46,5 +46,8 @@ export const SearchFilters: SearchFilter[] = [
                 value: "Preserved"
             }
         ], simpleFilter: false
+    },
+    {
+        key: 'missingData', title: 'Data Issues', searchFilter: 'Static'
     }
 ]
